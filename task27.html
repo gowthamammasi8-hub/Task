@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 Error Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    color:white;
+    text-align:center;
+}
+
+.container{
+    padding:20px;
+}
+
+.error-code{
+    font-size:120px;
+    font-weight:bold;
+    text-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.error-text{
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+.description{
+    font-size:18px;
+    margin-bottom:30px;
+    opacity:0.9;
+}
+
+.home-btn{
+    display:inline-block;
+    text-decoration:none;
+    background:white;
+    color:#007bff;
+    padding:12px 25px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.home-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="error-code">404</div>
+    <div class="error-text">Page Not Found</div>
+    <div class="description">
+        Oops! The page you are looking for doesn't exist.
+    </div>
+
+    <a href="/" class="home-btn">Go Home</a>
+</div>
+
+</body>
+</html>

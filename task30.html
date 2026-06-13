@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown Timer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+.timer-container{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:20px;
+    color:#333;
+}
+
+#timer{
+    font-size:48px;
+    font-weight:bold;
+    color:#007bff;
+    margin-bottom:20px;
+}
+
+button{
+    padding:10px 20px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.start{
+    background:#28a745;
+    color:white;
+}
+
+.reset{
+    background:#dc3545;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="timer-container">
+    <h1>Countdown Timer</h1>
+    <div id="timer">10</div>
+
+    <button class="start" onclick="startTimer()">Start</button>
+    <button class="reset" onclick="resetTimer()">Reset</button>
+</div>
+
+<script>
+let timeLeft = 10;
+let timer;
+const timerDisplay = document.getElementById("timer");
+
+function startTimer() {
+    clearInterval(timer);
+
+    timer = setInterval(() => {
+        if (timeLeft > 0) {
+            timeLeft--;
+            timerDisplay.textContent = timeLeft;
+        } else {
+            clearInterval(timer);
+            alert("Time's Up!");
+        }
+    }, 1000);
+}
+
+function resetTimer() {
+    clearInterval(timer);
+    timeLeft = 10;
+    timerDisplay.textContent = timeLeft;
+}
+</script>
+
+</body>
+</html>
