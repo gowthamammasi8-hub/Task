@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing Table</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.pricing-container{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.pricing-card{
+    background:#fff;
+    width:300px;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.pricing-card:hover{
+    transform:translateY(-10px);
+}
+
+.featured{
+    background:#4f46e5;
+    color:#fff;
+    transform:scale(1.05);
+}
+
+.price{
+    font-size:40px;
+    margin:20px 0;
+    font-weight:bold;
+}
+
+ul{
+    list-style:none;
+    margin:20px 0;
+}
+
+ul li{
+    padding:10px 0;
+    border-bottom:1px solid #ddd;
+}
+
+.featured ul li{
+    border-bottom:1px solid rgba(255,255,255,0.3);
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 25px;
+    background:#4f46e5;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+    margin-top:15px;
+}
+
+.featured .btn{
+    background:white;
+    color:#4f46e5;
+}
+
+@media(max-width:768px){
+    .pricing-container{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="pricing-container">
+
+    <div class="pricing-card">
+        <h2>Basic</h2>
+        <div class="price">₹499/mo</div>
+
+        <ul>
+            <li>1 Website</li>
+            <li>10 GB Storage</li>
+            <li>Email Support</li>
+            <li>Basic Features</li>
+        </ul>
+
+        <a href="#" class="btn">Choose Plan</a>
+    </div>
+
+    <div class="pricing-card featured">
+        <h2>Pro</h2>
+        <div class="price">₹999/mo</div>
+
+        <ul>
+            <li>5 Websites</li>
+            <li>50 GB Storage</li>
+            <li>Priority Support</li>
+            <li>Advanced Features</li>
+        </ul>
+
+        <a href="#" class="btn">Choose Plan</a>
+    </div>
+
+    <div class="pricing-card">
+        <h2>Enterprise</h2>
+        <div class="price">₹1999/mo</div>
+
+        <ul>
+            <li>Unlimited Websites</li>
+            <li>200 GB Storage</li>
+            <li>24/7 Support</li>
+            <li>All Features</li>
+        </ul>
+
+        <a href="#" class="btn">Choose Plan</a>
+    </div>
+
+</div>
+
+</body>
+</html>

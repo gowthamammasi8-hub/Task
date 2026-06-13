@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidebar Menu</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:#222;
+    position:fixed;
+    top:0;
+    left:-250px;
+    transition:0.3s;
+    padding-top:60px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#444;
+}
+
+.menu-btn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    padding:10px 15px;
+    border:none;
+    background:#007bff;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+    font-size:16px;
+}
+
+.content{
+    padding:80px 20px;
+}
+
+.content h1{
+    margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleSidebar()">☰ Menu</button>
+
+<div class="sidebar" id="sidebar">
+    <a href="#">🏠 Home</a>
+    <a href="#">👤 Profile</a>
+    <a href="#">⚙ Services</a>
+    <a href="#">🖼 Gallery</a>
+    <a href="#">📞 Contact</a>
+</div>
+
+<div class="content">
+    <h1>Sidebar Menu Example</h1>
+    <p>Click the Menu button to open and close the sidebar.</p>
+</div>
+
+<script>
+function toggleSidebar() {
+    let sidebar = document.getElementById("sidebar");
+
+    if (sidebar.style.left === "0px") {
+        sidebar.style.left = "-250px";
+    } else {
+        sidebar.style.left = "0px";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Player UI</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.player{
+    width:320px;
+    background:#fff;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.album-art{
+    width:220px;
+    height:220px;
+    margin:auto;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.album-art img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.song-title{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.artist{
+    color:#777;
+    margin-top:5px;
+}
+
+.progress-container{
+    margin-top:20px;
+}
+
+.progress-bar{
+    width:100%;
+    height:6px;
+    background:#ddd;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress{
+    width:40%;
+    height:100%;
+    background:#667eea;
+}
+
+.time{
+    display:flex;
+    justify-content:space-between;
+    margin-top:5px;
+    font-size:12px;
+    color:#666;
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    margin-top:25px;
+}
+
+.controls button{
+    border:none;
+    background:none;
+    font-size:28px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.controls button:hover{
+    transform:scale(1.15);
+}
+
+.play-btn{
+    background:#667eea !important;
+    color:#fff;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+}
+</style>
+</head>
+<body>
+
+<div class="player">
+    
+    <div class="album-art">
+        <img src="https://picsum.photos/300" alt="Album Cover">
+    </div>
+
+    <div class="song-title">Dream Song</div>
+    <div class="artist">Artist Name</div>
+
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+
+        <div class="time">
+            <span>1:20</span>
+            <span>3:45</span>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button>⏮</button>
+        <button class="play-btn" id="playBtn">▶</button>
+        <button>⏭</button>
+    </div>
+
+</div>
+
+<script>
+const playBtn = document.getElementById("playBtn");
+
+playBtn.addEventListener("click", () => {
+    if(playBtn.innerHTML === "▶"){
+        playBtn.innerHTML = "⏸";
+    } else {
+        playBtn.innerHTML = "▶";
+    }
+});
+</script>
+
+</body>
+</html>

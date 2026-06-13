@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Buttons</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#1e1e2f;
+}
+
+.container{
+    display:flex;
+    gap:20px;
+}
+
+.btn{
+    padding:15px 30px;
+    border:none;
+    border-radius:8px;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+/* Button Colors */
+.btn1{
+    background:#3498db;
+}
+
+.btn2{
+    background:#e74c3c;
+}
+
+.btn3{
+    background:#2ecc71;
+}
+
+/* Bounce Animation */
+.bounce{
+    animation:bounce 0.5s;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* Glow Effect */
+.glow{
+    box-shadow:
+        0 0 10px #2ecc71,
+        0 0 20px #2ecc71,
+        0 0 40px #2ecc71;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <button class="btn btn1">Scale Button</button>
+    <button class="btn btn2">Bounce Button</button>
+    <button class="btn btn3">Glow Button</button>
+</div>
+
+<script>
+// Scale Button
+document.querySelector(".btn1").addEventListener("click", function() {
+    this.style.transform = "scale(1.2)";
+
+    setTimeout(() => {
+        this.style.transform = "scale(1)";
+    }, 300);
+});
+
+// Bounce Button
+document.querySelector(".btn2").addEventListener("click", function() {
+    this.classList.add("bounce");
+
+    setTimeout(() => {
+        this.classList.remove("bounce");
+    }, 500);
+});
+
+// Glow Button
+document.querySelector(".btn3").addEventListener("click", function() {
+    this.classList.toggle("glow");
+});
+</script>
+
+</body>
+</html>
